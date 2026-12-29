@@ -13,9 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: rust/trader_rust
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +32,7 @@ jobs:
         run: cargo install cargo-ndk
 
       - name: Build
+        working-directory: rust/trader_rust
         run: cargo ndk -t arm64-v8a build --release
 
       - name: Save library to repo
