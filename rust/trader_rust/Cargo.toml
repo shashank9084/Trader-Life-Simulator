@@ -1,5 +1,5 @@
 [package]
-name = "qem"
+name = "trader_rust"
 version = "0.1.0"
 edition = "2021"
 
@@ -7,5 +7,4 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-# Pin this to match your Godot 4.8.1 engine. The default API level works on newer runtimes.
-godot = "0.2"
+godot = "0.5.6"
