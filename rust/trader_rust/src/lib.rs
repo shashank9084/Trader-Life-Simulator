@@ -1,3 +1,4 @@
+use godot::builtin::VarArray;
 use godot::classes::mesh::{ArrayType, PrimitiveType};
 use godot::classes::ArrayMesh;
 use godot::prelude::*;
