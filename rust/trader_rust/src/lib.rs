@@ -1,4 +1,3 @@
-use godot::builtin::VarArray;
 use godot::classes::mesh::{ArrayType, PrimitiveType};
 use godot::classes::ArrayMesh;
 use godot::prelude::*;
@@ -633,19 +632,19 @@ impl QEMSimplifierNative {
         }
         let normals = calculate_normals(&v, &i);
 
-        let mut out_arrays = VarArray::new();
+        let mut out_arrays = Array::<Variant>::new();
         out_arrays.resize(ArrayType::MAX.ord() as usize);
         out_arrays.set(
             ArrayType::VERTEX.ord() as usize,
-            verts_to_packed(&v).to_variant(),
+            &verts_to_packed(&v).to_variant(),
         );
         out_arrays.set(
             ArrayType::NORMAL.ord() as usize,
-            verts_to_packed(&normals).to_variant(),
+            &verts_to_packed(&normals).to_variant(),
         );
         out_arrays.set(
             ArrayType::INDEX.ord() as usize,
-            indices_to_packed(&i).to_variant(),
+            &indices_to_packed(&i).to_variant(),
         );
 
         out.add_surface_from_arrays(PrimitiveType::TRIANGLES, &out_arrays);
