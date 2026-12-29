@@ -98,6 +98,10 @@ gear_7={
 "deadzone": 0.2,
 "events": []
 }
+jump={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 
@@ -116,4 +120,6 @@ joypads/ignore_joypad_on_unfocused_application=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
