@@ -633,7 +633,7 @@ impl QEMSimplifierNative {
         let normals = calculate_normals(&v, &i);
 
         let mut out_arrays = Array::<Variant>::new();
-        out_arrays.resize(ArrayType::MAX.ord() as usize);
+        out_arrays.resize(ArrayType::MAX.ord() as usize, &Variant::nil());
         out_arrays.set(
             ArrayType::VERTEX.ord() as usize,
             &verts_to_packed(&v).to_variant(),
