@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+
+
+# Godot cache and generated files
+.godot/
+*.translation
+export_presets.cfg
+
+# Export output
+*.apk
+*.aab
+export/
+
+# Rust build output
+rust/trader_rust/target/
+
+# Compiled libraries (rebuilt by the compile script)
+bin/
+
+# Phone and OS junk
+.DS_Store
+Thumbs.db

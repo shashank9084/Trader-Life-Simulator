@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://c1byevhs5gemk"]
+
+[ext_resource type="Texture2D" uid="uid://cxq12gvdsmj4a" path="res://assets/kenney_prototype-textures/textures/texture_04_white.png" id="1_n8rrb"]
+[ext_resource type="Script" uid="uid://dhj7atrkn2vxj" path="res://Rough/player.gd" id="2_7fd6p"]
+[ext_resource type="Script" uid="uid://dfer63b0e0qcs" path="res://Rough/pick_up_truck.gd" id="3_djcv2"]
+[ext_resource type="Texture2D" uid="uid://dskk0n5yjlm13" path="res://icon.svg" id="4_8spt4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7fd6p"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_djcv2"]
+sky_material = SubResource("ProceduralSkyMaterial_7fd6p")
+
+[sub_resource type="Environment" id="Environment_82n4s"]
+background_mode = 2
+sky = SubResource("Sky_djcv2")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fd6p"]
+albedo_color = Color(1, 0.654902, 0.7882353, 1)
+albedo_texture = ExtResource("1_n8rrb")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8xqad"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_voulo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_82n4s"]
+size = Vector3(0.695, 0.34488282, 0.30434865)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7vcby"]
+height = 2.5
+radius = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7fd6p"]
+size = Vector3(3, 1, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_djcv2"]
+size = Vector3(3, 1, 6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b5hyx"]
+height = 0.425
+
+[node name="Main" type="Node" unique_id=255253946]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=228050873]
+environment = SubResource("Environment_82n4s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=521924401]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=916023867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_7fd6p")
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=847209819 node_paths=PackedStringArray("camera_pivot", "armature")]
+script = ExtResource("2_7fd6p")
+camera_pivot = NodePath("CameraPivot")
+armature = NodePath("Armature")
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=599011994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.358, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot" unique_id=419511368]
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D" unique_id=13248223]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=167473733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_8xqad")
+
+[node name="Armature" type="Node3D" parent="Player" unique_id=1018428767]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Armature" unique_id=1140334297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+layers = 3
+mesh = SubResource("CapsuleMesh_voulo")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Player/Armature" unique_id=744912550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4161823, -0.3996594)
+layers = 3
+mesh = SubResource("BoxMesh_82n4s")
+
+[node name="Ui" type="Control" parent="Player" unique_id=15703405]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Player/Ui" unique_id=273157183]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 461.0
+offset_right = 213.0
+offset_bottom = 501.0
+joystick_size = 170.0
+
+[node name="ToggleArea" type="Area3D" parent="Player" unique_id=25042558]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/ToggleArea" unique_id=2081281985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_7vcby")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="PickUpTruck" type="VehicleBody3D" parent="." unique_id=1780506298 groups=["Vehicle"]]
+transform = Transform3D(0.99702734, 0.061488062, -0.04642927, -0.054086857, 0.98771566, 0.14660275, 0.054873228, -0.14365575, 0.98810524, 7.420453, 2.9204242, -9.70881)
+script = ExtResource("3_djcv2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickUpTruck" unique_id=357658659]
+shape = SubResource("BoxShape3D_7fd6p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickUpTruck" unique_id=1430411932]
+mesh = SubResource("BoxMesh_djcv2")
+
+[node name="FL" type="VehicleWheel3D" parent="PickUpTruck" unique_id=1068806201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.56, 2.2)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.4
+suspension_stiffness = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickUpTruck/FL" unique_id=214744781]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_b5hyx")
+
+[node name="FR" type="VehicleWheel3D" parent="PickUpTruck" unique_id=680439395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.56, 2.2)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.4
+suspension_stiffness = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickUpTruck/FR" unique_id=221472506]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_b5hyx")
+
+[node name="RL" type="VehicleWheel3D" parent="PickUpTruck" unique_id=1201781714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.56, -2.2)
+use_as_traction = true
+wheel_roll_influence = 0.4
+suspension_stiffness = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickUpTruck/RL" unique_id=233324662]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_b5hyx")
+
+[node name="RR" type="VehicleWheel3D" parent="PickUpTruck" unique_id=491080411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.56, -2.2)
+use_as_traction = true
+wheel_roll_influence = 0.4
+suspension_stiffness = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickUpTruck/RR" unique_id=453592474]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_b5hyx")
+
+[node name="Ui" type="Control" parent="PickUpTruck" unique_id=1086327372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Accel" type="Control" parent="PickUpTruck/Ui" unique_id=1256214182]
+custom_minimum_size = Vector2(128, 256)
+anchors_preset = 0
+offset_left = 888.0
+offset_top = 307.0
+offset_right = 928.0
+offset_bottom = 347.0
+
+[node name="Accel" type="TouchScreenButton" parent="PickUpTruck/Ui/Accel" unique_id=69550750]
+position = Vector2(105, 23)
+scale = Vector2(1, 2)
+texture_normal = ExtResource("4_8spt4")
+texture_pressed = ExtResource("4_8spt4")
+
+[node name="Break" type="Control" parent="PickUpTruck/Ui" unique_id=1832865708]
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 0
+offset_left = 774.0
+offset_top = 422.0
+offset_right = 902.0
+offset_bottom = 550.0
+
+[node name="Break" type="TouchScreenButton" parent="PickUpTruck/Ui/Break" unique_id=1952033362]
+texture_normal = ExtResource("4_8spt4")
+texture_pressed = ExtResource("4_8spt4")
+
+[connection signal="gui_input" from="Player/Ui" to="Player" method="_gui_input"]
+[connection signal="body_entered" from="Player/ToggleArea" to="Player" method="_on_toggle_area_body_entered"]
+[connection signal="body_exited" from="Player/ToggleArea" to="Player" method="_on_toggle_area_body_exited"]
