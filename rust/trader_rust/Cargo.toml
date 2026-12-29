@@ -1,5 +1,5 @@
 [package]
-name = "qem"
+name = "my_extension"
 version = "0.1.0"
 edition = "2021"
 
@@ -8,9 +8,3 @@ crate-type = ["cdylib"]
 
 [dependencies]
 godot = "0.2"
-
-[profile.release]
-opt-level = 3
-lto = "fat"
-codegen-units = 1
-debug = false
