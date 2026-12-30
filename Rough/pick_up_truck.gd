@@ -8,7 +8,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventAction and event.is_action("jump")and event.is_pressed():
 		var start_time = Time.get_ticks_usec()
 		
-		print(Maths.get_prime_count(999999))
+		print(RustMaths.get_prime_count(9))
 		
 		
 		var end_time = Time.get_ticks_usec()
