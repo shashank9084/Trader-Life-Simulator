@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cxq12gvdsmj4a" path="res://assets/kenney_prototype-textures/textures/texture_04_white.png" id="1_n8rrb"]
 [ext_resource type="Script" uid="uid://dhj7atrkn2vxj" path="res://Rough/player.gd" id="2_7fd6p"]
-[ext_resource type="Script" uid="uid://dfer63b0e0qcs" path="res://Rough/pick_up_truck.gd" id="3_djcv2"]
+[ext_resource type="Script" uid="uid://bf4ahvkck613q" path="res://Rough/pick_up_truck.gd" id="3_djcv2"]
 [ext_resource type="Texture2D" uid="uid://dskk0n5yjlm13" path="res://icon.svg" id="4_8spt4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7fd6p"]
