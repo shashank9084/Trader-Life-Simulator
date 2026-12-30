@@ -10,6 +10,7 @@ func _input(event: InputEvent) -> void:
 		
 		print(Maths.get_prime_count(999999))
 		
+		
 		var end_time = Time.get_ticks_usec()
 		var elapsed = end_time - start_time
 		
